@@ -1,0 +1,14 @@
+{
+  "name": "johnson-house-tours",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Johnson House Tours -- 11ty static site, zero JS.",
+  "scripts": {
+    "build": "eleventy",
+    "serve": "eleventy --serve",
+    "clean": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\""
+  },
+  "devDependencies": {
+    "@11ty/eleventy": "3.0.0"
+  }
+}

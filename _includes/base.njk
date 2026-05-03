@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{ title }} — Johnson House Tours</title>
+<meta name="description" content="{{ description }}">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="{{ canonical }}">
+<style>{{ css | safe }}</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="{{ root }}index.html">Johnson House Tours</a>
+    <nav aria-label="Primary">
+      <a href="{{ root }}index.html"{% if active == "home" %} aria-current="page"{% endif %}>Home</a>
+      <a href="{{ root }}uk-2026/index.html"{% if active == "uk" %} aria-current="page"{% endif %}>UK 2026</a>
+      <a href="{{ root }}house-tours.html"{% if active == "house" %} aria-current="page"{% endif %}>House Tours</a>
+      <a href="{{ root }}about.html"{% if active == "about" %} aria-current="page"{% endif %}>About</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+  <div class="wrap">
+{%- if breadcrumb %}
+    <p class="crumb">{% for crumb in breadcrumb %}{% set label = crumb[0] %}{% set href = crumb[1] %}{% if href %}{% if href | startsWith("http") %}<a href="{{ href }}">{{ label }}</a>{% else %}<a href="{{ root }}{{ href | lstripSlash }}">{{ label }}</a>{% endif %}{% else %}{{ label }}{% endif %}{% if not loop.last %} / {% endif %}{% endfor %}</p>
+{%- endif %}
+{{ content | safe }}
+{%- if edit !== false %}
+    <a class="edit-link" href="{{ repoUrl }}/edit/main/src/{{ srcRel }}" rel="noopener">✎ Edit this page on GitHub</a>
+{%- endif %}
+  </div>
+</main>
+<footer class="site">
+  <div class="wrap">
+    <span>Johnson House Tours · static site, no JavaScript, no tracking.</span>
+    <span><a href="https://github.com/andrejo-msft/johnson-house-tours">Source on GitHub</a></span>
+  </div>
+</footer>
+</body>
+</html>
